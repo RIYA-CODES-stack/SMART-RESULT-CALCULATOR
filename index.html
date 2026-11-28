@@ -130,7 +130,7 @@ footer{padding:35px 0 24px;border-top:1px solid var(--line);margin-top:80px}.foo
  </div>
 </section>
 <section class="wrap" id="contact">
- <div class="cta"><div><h2>Ready to make results simpler?</h2><p>Interested in the project for your classroom or institution? Get in touch with Riya.</p></div><a class="btn" href="mailto:YOUR_EMAIL_HERE?subject=Smart%20Result%20Calculator%20Enquiry">Discuss the project ↗</a></div>
+ <div class="cta"><div><h2>Ready to make results simpler?</h2><p>Interested in the project for your classroom or institution? Get in touch with Riya.</p></div><a class="btn" href="mailto:ravingollen1@gmail.com?subject=Smart%20Result%20Calculator%20Enquiry">Discuss the project ↗</a></div>
 </section>
 </main>
 <footer><div class="wrap footrow"><a class="brand" href="#home"><span class="brand-mark">RG</span><span>RIYA GOLLEN<small>SMART RESULT CALCULATOR</small></span></a><div class="footnote">A student project made to simplify result evaluation.</div><div class="created">created by <span>riya</span></div></div><div class="wrap" style="text-align:center;margin-top:25px;color:#64738d;font-size:10px">© <span id="year"></span> Riya Gollen. All rights reserved.</div></footer>
@@ -167,8 +167,7 @@ $('feedbackForm').addEventListener('submit',e=>{
  const subject=encodeURIComponent('Smart Result Calculator feedback');
  const body=encodeURIComponent(`Name: ${data.name}\nRole: ${data.role}\nRating: ${data.rating}/5\n\nFeedback:\n${data.message}`);
  $('feedbackStatus').textContent='Opening your email app with your feedback. Add Riya’s email address in the website setup before publishing.';
- window.location.href=`mailto:YOUR_EMAIL_HERE?Ravingollen1@gmail.com`;
-});
+window.location.href=`mailto:ravingollen1@gmail.com?subject=${subject}&body=${body}`;});
 $('menu').addEventListener('click',()=>$('navlinks').classList.toggle('open'));
 document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>$('navlinks').classList.remove('open')));
 $('year').textContent=new Date().getFullYear();
