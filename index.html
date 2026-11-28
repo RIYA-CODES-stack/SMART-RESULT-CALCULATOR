@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Smart Result Calculator — a simple, smart way for teachers to evaluate student results, grades, percentages and class toppers.">
+<title>Smart Result Calculator | Riya Gollen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080d1b;--panel:#101a30;--panel2:#14213b;--ink:#f5f7ff;--muted:#a4b0ca;--cyan:#64e5e0;--violet:#a58bff;--pink:#ff83bd;--line:rgba(190,210,255,.14);--shadow:0 25px 80px rgba(0,0,0,.38)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#18264b 0,transparent 38%),radial-gradient(ellipse at 5% 45%,#102c3d 0,transparent 32%),var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 80%);z-index:-1}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk';font-weight:700;letter-spacing:-.4px}.brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#081322;font-size:20px;box-shadow:0 8px 28px #64e5e044}.brand small{display:block;color:var(--muted);font:500 10px 'DM Sans';letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+.navlinks{display:flex;align-items:center;gap:28px;color:#c3cde1;font-size:13px}.navlinks a:hover{color:var(--cyan)}.nav-cta,.btn{border:0;border-radius:13px;padding:13px 19px;background:linear-gradient(110deg,var(--cyan),#91c7ff);color:#071321;font-weight:700;cursor:pointer;box-shadow:0 8px 28px #64e5e027;transition:.25s}.nav-cta:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 14px 35px #64e5e044}.menu{display:none;background:none;border:0;color:white;font-size:24px}
+.hero{padding:88px 0 80px;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:48px;min-height:610px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase}.dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 14px var(--cyan)}
+h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:'Space Grotesk';letter-spacing:-1.7px}h1{font-size:clamp(42px,5.6vw,70px);line-height:1.06;margin:22px 0}.gradient{background:linear-gradient(100deg,#fff 5%,var(--cyan) 52%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy{max-width:530px;color:var(--muted);font-size:16px;line-height:1.8}.hero-actions{display:flex;align-items:center;gap:17px;margin-top:30px;flex-wrap:wrap}.btn.secondary{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line);box-shadow:none}.micro{font-size:12px;color:var(--muted);margin-top:20px}
+.scene{height:430px;position:relative;perspective:1100px;display:grid;place-items:center}.orb{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#6ff4e7aa,#7167ff33 48%,transparent 72%);filter:blur(8px);animation:float 7s ease-in-out infinite}
+.ring{position:absolute;width:370px;height:370px;border:1px solid #82e8e555;border-radius:50%;transform:rotateX(68deg) rotateZ(-25deg);box-shadow:0 0 50px #64e5e022;animation:spin 22s linear infinite}.ring:before,.ring:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px var(--cyan);top:22px;left:50%}.ring:after{background:var(--pink);box-shadow:0 0 20px var(--pink);top:auto;left:20%;bottom:32px}
+.result-card{position:relative;width:min(355px,90%);padding:25px;border:1px solid #ffffff2b;border-radius:25px;background:linear-gradient(145deg,#ffffff1b,#ffffff08);backdrop-filter:blur(18px);box-shadow:0 35px 80px #0008;transform:rotateY(-13deg) rotateX(7deg);animation:cardfloat 6s ease-in-out infinite}
+.card-top{display:flex;justify-content:space-between;align-items:center;color:#dce7ff;font-size:12px}.live{color:var(--cyan);font-size:10px}.score{font:700 48px 'Space Grotesk';margin:23px 0 3px}.score span{font-size:15px;color:var(--muted);font-weight:500}.progress{height:7px;border-radius:20px;background:#ffffff19;overflow:hidden;margin:13px 0 21px}.progress i{display:block;width:92%;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:20px}
+.mini-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.mini{padding:12px;border-radius:13px;background:#ffffff0b;border:1px solid #ffffff12}.mini b{display:block;font:600 20px 'Space Grotesk'}.mini small{color:var(--muted);font-size:10px}.float-tag{position:absolute;padding:12px 15px;border-radius:13px;background:#172743;border:1px solid #ffffff20;box-shadow:var(--shadow);font-size:12px;animation:float 5s ease-in-out infinite}.tag1{top:45px;right:0;color:var(--cyan)}.tag2{bottom:40px;left:0;color:#ffd1e7;animation-delay:-2s}
+@keyframes float{50%{transform:translateY(-13px)}}@keyframes cardfloat{50%{transform:rotateY(-8deg) rotateX(4deg) translateY(-10px)}}@keyframes spin{to{transform:rotateX(68deg) rotateZ(335deg)}}
+.section{padding:82px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 42px}.section-head h2{font-size:clamp(30px,4vw,44px);margin:14px 0}.section-head p{color:var(--muted);line-height:1.7}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.feature{padding:25px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(145deg,#ffffff0d,#ffffff04);transition:.3s;transform-style:preserve-3d}.feature:hover{transform:translateY(-7px) rotateX(2deg);border-color:#64e5e066}.f-icon{width:45px;height:45px;border-radius:14px;background:#64e5e018;color:var(--cyan);display:grid;place-items:center;font-size:21px;margin-bottom:20px}.feature h3{font-size:18px;letter-spacing:-.5px;margin-bottom:9px}.feature p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+.demo-section{background:linear-gradient(180deg,transparent,#111c32 20%,#111c32 80%,transparent);padding:90px 0}.demo-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:25px;align-items:start}.demo-intro{padding:22px 5px}.demo-intro h2{font-size:40px;line-height:1.12;margin:15px 0}.demo-intro p{color:var(--muted);line-height:1.8;font-size:14px}.tip{border-left:2px solid var(--cyan);padding:12px 15px;background:#64e5e00d;color:#c9d6ed;font-size:12px;line-height:1.7;margin-top:24px}
+.panel{border:1px solid var(--line);background:linear-gradient(145deg,#182743ee,#0d1729ee);border-radius:22px;padding:25px;box-shadow:var(--shadow)}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}.panel-head h3{font-size:20px;margin:0;letter-spacing:-.5px}.pill{font-size:10px;color:var(--cyan);background:#64e5e015;border:1px solid #64e5e033;padding:7px 10px;border-radius:30px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;color:#b9c6dc;font-size:11px;margin:0 0 7px}.field input,.field select,.field textarea{width:100%;background:#091326;border:1px solid #ffffff1c;color:white;border-radius:10px;padding:12px 13px;outline:none;transition:.2s}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #64e5e014}.field input::placeholder,.field textarea::placeholder{color:#64738d}.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:15px 0}.subject{padding:13px;background:#ffffff08;border:1px solid #ffffff12;border-radius:12px}.subject label{display:block;font-size:11px;color:#bdc9df;margin-bottom:7px}.subject input{width:100%;background:transparent;border:0;border-bottom:1px solid #ffffff25;color:white;padding:5px 0;outline:none}.subject input:focus{border-color:var(--cyan)}.subject small{color:#6f809b;font-size:9px}.demo-actions{display:flex;gap:10px;flex-wrap:wrap}.demo-actions .btn{padding:11px 16px;font-size:12px}.result-area{margin-top:23px;border-top:1px solid var(--line);padding-top:20px;display:none}.result-area.show{display:block}.result-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.result-top strong{font-family:'Space Grotesk';font-size:15px}.grade-chip{padding:7px 11px;border-radius:9px;background:#64e5e018;color:var(--cyan);font-weight:700;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:11px}th{text-align:left;color:#8292ae;font-weight:600;padding:10px 7px;border-bottom:1px solid var(--line)}td{padding:11px 7px;border-bottom:1px solid #ffffff0c;color:#dce5f5}tr:last-child td{border:0}.topper{margin-top:15px;padding:13px 15px;border-radius:12px;background:linear-gradient(100deg,#e7c36b19,#a58bff16);border:1px solid #e7c36b33;font-size:12px;color:#f5d98d}
+.feedback{display:grid;grid-template-columns:.85fr 1.15fr;gap:35px;align-items:center}.feedback-copy h2{font-size:42px;line-height:1.1}.feedback-copy p{color:var(--muted);line-height:1.8;font-size:14px}.feedback-form{display:grid;gap:13px}.feedback-form .field textarea{min-height:100px;resize:vertical}.stars{display:flex;gap:8px}.star{border:1px solid var(--line);background:#ffffff09;color:#8090ab;border-radius:9px;padding:9px 12px;cursor:pointer}.star.active{color:#ffd36b;border-color:#ffd36b88;background:#ffd36b12}.form-note{font-size:10px;color:#8292ae;line-height:1.6}.status{font-size:12px;color:var(--cyan);min-height:18px}
+.cta{padding:50px;border-radius:26px;border:1px solid #64e5e044;background:radial-gradient(circle at 85% 20%,#8c78ff25,transparent 35%),linear-gradient(120deg,#163044,#17213b);display:flex;justify-content:space-between;align-items:center;gap:20px}.cta h2{font-size:34px;margin:0 0 8px}.cta p{color:var(--muted);margin:0;font-size:13px}
+footer{padding:35px 0 24px;border-top:1px solid var(--line);margin-top:80px}.footrow{display:flex;justify-content:space-between;align-items:center;gap:20px}.footnote{color:#8391aa;font-size:11px}.created{font-family:'Space Grotesk';font-weight:700;color:#dfeaff;letter-spacing:.4px}.created span{color:var(--cyan)}
+.toast{position:fixed;right:20px;bottom:20px;padding:13px 17px;background:#18334a;border:1px solid #64e5e066;border-radius:12px;color:white;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:.25s;z-index:20;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:60px;text-align:center;gap:10px}.hero-copy{margin:auto}.hero-actions{justify-content:center}.scene{height:390px}.features{grid-template-columns:repeat(2,1fr)}.demo-layout{grid-template-columns:1fr}.demo-intro{text-align:center}.feedback{grid-template-columns:1fr}.cta{padding:35px;flex-direction:column;text-align:center}}
+@media(max-width:600px){.wrap{width:min(100% - 28px,1160px)}nav{height:70px}.navlinks{display:none;position:absolute;top:70px;left:0;right:0;padding:20px;background:#101a30;flex-direction:column;border:1px solid var(--line);border-radius:0 0 15px 15px}.navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero{padding:50px 0 30px}.scene{height:330px}.ring{width:290px;height:290px}.result-card{width:300px;padding:19px}.tag1{right:-3px;top:22px}.tag2{left:-2px;bottom:10px}.section{padding:60px 0}.features{grid-template-columns:1fr}.panel{padding:17px}.form-grid{grid-template-columns:1fr}.subjects{gap:8px}.subject{padding:10px}.feedback-copy h2{font-size:35px}.cta h2{font-size:28px}.footrow{flex-direction:column;text-align:center}.demo-intro h2{font-size:34px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<nav>
+  <a class="brand" href="#home"><span class="brand-mark">RG</span><span>RIYA GOLLEN<small>SMART RESULT CALCULATOR</small></span></a>
+  <div class="navlinks" id="navlinks"><a href="#features">Features</a><a href="#demo">Live Demo</a><a href="#feedback">Feedback</a><a href="#contact">Contact</a></div>
+  <a class="nav-cta" href="#demo">Try free demo ↗</a><button class="menu" id="menu" aria-label="Open menu">☰</button>
+</nav>
+</header>
+<main>
+<section class="wrap hero" id="home">
+ <div>
+  <div class="eyebrow"><span class="dot"></span> A smarter way to evaluate</div>
+  <h1>Make every result<br><span class="gradient">count.</span></h1>
+  <p class="hero-copy">Meet the Smart Result Calculator — a simple, efficient tool that helps teachers calculate student marks, percentages, grades and identify the class topper. Less manual work. More time for teaching.</p>
+  <div class="hero-actions"><a class="btn" href="#demo">Explore the free demo ↗</a><a class="btn secondary" href="#features">Discover features</a></div>
+  <p class="micro">Designed for teachers · Four core subjects · Instant evaluation</p>
+ </div>
+ <div class="scene" aria-label="3D result dashboard illustration">
+  <div class="orb"></div><div class="ring"></div>
+  <div class="result-card">
+   <div class="card-top"><span>✦ STUDENT PERFORMANCE</span><span class="live">● LIVE PREVIEW</span></div>
+   <div class="score">92.5<span>%</span></div><div style="font-size:11px;color:#9eacc5">Overall percentage</div>
+   <div class="progress"><i></i></div>
+   <div class="mini-stats"><div class="mini"><b>A+</b><small>GRADE AWARDED</small></div><div class="mini"><b>370/400</b><small>TOTAL MARKS</small></div></div>
+   <div style="display:flex;justify-content:space-between;margin-top:22px;font-size:10px;color:#a4b0ca"><span>Physics · Chemistry</span><span>Maths · Computer</span></div>
+  </div>
+  <div class="float-tag tag1">✧ Automatic grading</div><div class="float-tag tag2">🏆 Topper identified</div>
+ </div>
+</section>
+<section class="section wrap" id="features">
+ <div class="section-head"><div class="eyebrow"><span class="dot"></span> Built for simpler evaluation</div><h2>Everything you need.<br><span class="gradient">Nothing complicated.</span></h2><p>A focused result workflow that turns four subject scores into a clear student result.</p></div>
+ <div class="features">
+  <article class="feature"><div class="f-icon">✎</div><h3>Quick mark entry</h3><p>Enter a student's name, roll number and marks in Physics, Chemistry, Mathematics and Computer.</p></article>
+  <article class="feature"><div class="f-icon">％</div><h3>Instant percentage</h3><p>Calculate the total out of 400 and get the percentage automatically.</p></article>
+  <article class="feature"><div class="f-icon">✦</div><h3>Automatic grades</h3><p>Assign grades from A+ to FAIL using the project's percentage-based grading scale.</p></article>
+  <article class="feature"><div class="f-icon">▤</div><h3>Student result list</h3><p>Keep the entered students' marks and results together in one class summary.</p></article>
+  <article class="feature"><div class="f-icon">🏆</div><h3>Find the topper</h3><p>Identify the student with the highest percentage in the entered class results.</p></article>
+  <article class="feature"><div class="f-icon">♡</div><h3>Teacher-friendly</h3><p>A clear, straightforward workflow designed to make routine result evaluation easier.</p></article>
+ </div>
+</section>
+<section class="demo-section" id="demo">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow"><span class="dot"></span> Try it yourself</div><h2>Your free <span class="gradient">interactive demo.</span></h2><p>Enter sample student details and marks. Add more students to see the class result and topper update instantly.</p></div>
+  <div class="demo-layout">
+   <div class="demo-intro"><h2>See the result<br><span class="gradient">in seconds.</span></h2><p>This browser-based demo lets you experience the core calculation workflow without installing Python. Try a few sample students and explore the class summary.</p><div class="tip">Demo note: Each subject is marked out of 100. Your entries stay in this browser session and are not uploaded to a server.</div></div>
+   <div class="panel">
+    <div class="panel-head"><h3>＋ Add student result</h3><span class="pill">FREE DEMO</span></div>
+    <form id="studentForm">
+     <div class="form-grid">
+      <div class="field"><label for="studentName">STUDENT NAME</label><input id="studentName" required maxlength="50" placeholder="e.g. Ravin GOLLEN"></div>
+      <div class="field"><label for="roll">ROLL NUMBER</label><input id="roll" required maxlength="20" placeholder="e.g. 101"></div>
+     </div>
+     <div class="subjects">
+      <div class="subject"><label for="phy">PHYSICS <small>(/100)</small></label><input id="phy" type="number" min="0" max="100" step="1" required placeholder="0 – 100"></div>
+      <div class="subject"><label for="che">CHEMISTRY <small>(/100)</small></label><input id="che" type="number" min="0" max="100" step="1" required placeholder="0 – 100"></div>
+      <div class="subject"><label for="mat">MATHEMATICS <small>(/100)</small></label><input id="mat" type="number" min="0" max="100" step="1" required placeholder="0 – 100"></div>
+      <div class="subject"><label for="com">COMPUTER <small>(/100)</small></label><input id="com" type="number" min="0" max="100" step="1" required placeholder="0 – 100"></div>
+     </div>
+     <div class="demo-actions"><button class="btn" type="submit">Calculate & add student ↗</button><button class="btn secondary" type="button" id="sample">Load sample</button><button class="btn secondary" type="button" id="reset">Reset class</button></div>
+    </form>
+    <div class="result-area" id="resultArea">
+     <div class="result-top"><strong>Class result summary</strong><span class="pill" id="count">0 STUDENTS</span></div>
+     <div style="overflow-x:auto"><table><thead><tr><th>STUDENT</th><th>ROLL</th><th>MARKS</th><th>%</th><th>GRADE</th></tr></thead><tbody id="resultsBody"></tbody></table></div>
+     <div class="topper" id="topper"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="section wrap" id="feedback">
+ <div class="feedback">
+  <div class="feedback-copy"><div class="eyebrow"><span class="dot"></span> Your voice matters</div><h2>Help shape a <span class="gradient">better tool.</span></h2><p>Have you tried the demo? Share your experience, tell us what worked well, and suggest what would make this calculator more useful for your classroom.</p><p style="font-size:12px">Teachers, educators and curious visitors — your feedback is welcome.</p></div>
+  <div class="panel">
+   <div class="panel-head"><h3>Share your feedback</h3><span class="pill">QUICK REVIEW</span></div>
+   <form class="feedback-form" id="feedbackForm">
+    <div class="form-grid">
+     <div class="field"><label for="fbName">YOUR NAME</label><input id="fbName" required placeholder="Your name"></div>
+     <div class="field"><label for="fbRole">YOU ARE A</label><select id="fbRole"><option>Teacher</option><option>School / Institution</option><option>Student</option><option>Parent</option><option>Other</option></select></div>
+    </div>
+    <div class="field"><label>RATE YOUR EXPERIENCE</label><div class="stars" id="stars"><button type="button" class="star" data-rating="1">★</button><button type="button" class="star" data-rating="2">★</button><button type="button" class="star" data-rating="3">★</button><button type="button" class="star" data-rating="4">★</button><button type="button" class="star" data-rating="5">★</button></div></div>
+    <div class="field"><label for="fbMessage">YOUR EXPERIENCE / SUGGESTION</label><textarea id="fbMessage" required placeholder="What did you like? What can be improved?"></textarea></div>
+    <button class="btn" type="submit">Prepare feedback ↗</button>
+    <div class="status" id="feedbackStatus" aria-live="polite"></div>
+    <p class="form-note">To collect feedback online, connect a form endpoint in the setup instructions. Until configured, this button prepares an email draft so your feedback is not silently discarded.</p>
+   </form>
+  </div>
+ </div>
+</section>
+<section class="wrap" id="contact">
+ <div class="cta"><div><h2>Ready to make results simpler?</h2><p>Interested in the project for your classroom or institution? Get in touch with Riya.</p></div><a class="btn" href="mailto:YOUR_EMAIL_HERE?subject=Smart%20Result%20Calculator%20Enquiry">Discuss the project ↗</a></div>
+</section>
+</main>
+<footer><div class="wrap footrow"><a class="brand" href="#home"><span class="brand-mark">RG</span><span>RIYA GOLLEN<small>SMART RESULT CALCULATOR</small></span></a><div class="footnote">A student project made to simplify result evaluation.</div><div class="created">created by <span>riya</span></div></div><div class="wrap" style="text-align:center;margin-top:25px;color:#64738d;font-size:10px">© <span id="year"></span> Riya Gollen. All rights reserved.</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+const students=[];
+const $=id=>document.getElementById(id);
+function grade(p){if(p>=90)return'A+';if(p>=80)return'A';if(p>=70)return'B';if(p>=60)return'C';if(p>=45)return'D';return'FAIL'}
+function notify(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function render(){
+ const area=$('resultArea'),body=$('resultsBody');body.innerHTML='';
+ students.forEach(s=>{const tr=document.createElement('tr');[s.name,s.roll,`${s.total}/400`,`${s.percent.toFixed(2)}%`,s.grade].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});
+ $('count').textContent=`${students.length} STUDENT${students.length===1?'':'S'}`;
+ if(students.length){const top=Math.max(...students.map(s=>s.percent));const winners=students.filter(s=>s.percent===top);$('topper').textContent=`🏆 Class topper: ${winners.map(w=>w.name).join(', ')} · ${top.toFixed(2)}%`;area.classList.add('show')}else{area.classList.remove('show')}
+}
+$('studentForm').addEventListener('submit',e=>{
+ e.preventDefault();const name=$('studentName').value.trim(),roll=$('roll').value.trim();
+ const vals=['phy','che','mat','com'].map(id=>Number($(id).value));
+ if(!name||!roll||vals.some(v=>!Number.isFinite(v)||v<0||v>100)){notify('Enter valid details and marks from 0 to 100.');return}
+ if(students.some(s=>s.roll.toLowerCase()===roll.toLowerCase())){notify('That roll number is already in this demo class.');return}
+ const total=vals.reduce((a,b)=>a+b,0),percent=total/4;
+ students.push({name,roll,total,percent,grade:grade(percent)});render();e.target.reset();notify(`${name}'s result added.`);
+});
+$('sample').addEventListener('click',()=>{
+ const samples=[{name:'Riya Gollen',roll:'101',vals:[94,91,96,89]},{name:'Ayush',roll:'102',vals:[88,92,90,94]},{name:'Kritik',roll:'103',vals:[78,82,75,80]},{name:'Riya',roll:'104',vals:[91,93,89,95]},{name:'Ravin',roll:'105',vals:[84,86,82,88]}];
+ samples.forEach(x=>{if(!students.some(s=>s.roll===x.roll)){let total=x.vals.reduce((a,b)=>a+b,0);students.push({name:x.name,roll:x.roll,total,percent:total/4,grade:grade(total/4)})}});render();notify('Sample class loaded.');
+});
+$('reset').addEventListener('click',()=>{students.length=0;render();$('studentForm').reset();notify('Demo class cleared.')});
+let rating=0;
+$('stars').addEventListener('click',e=>{const b=e.target.closest('[data-rating]');if(!b)return;rating=Number(b.dataset.rating);document.querySelectorAll('.star').forEach(x=>x.classList.toggle('active',Number(x.dataset.rating)<=rating))});
+$('feedbackForm').addEventListener('submit',e=>{
+ e.preventDefault();const data={name:$('fbName').value.trim(),role:$('fbRole').value,rating,message:$('fbMessage').value.trim()};
+ if(!rating){$('feedbackStatus').textContent='Please choose a star rating first.';return}
+ const subject=encodeURIComponent('Smart Result Calculator feedback');
+ const body=encodeURIComponent(`Name: ${data.name}\nRole: ${data.role}\nRating: ${data.rating}/5\n\nFeedback:\n${data.message}`);
+ $('feedbackStatus').textContent='Opening your email app with your feedback. Add Riya’s email address in the website setup before publishing.';
+ window.location.href=`mailto:YOUR_EMAIL_HERE?Ravingollen1@gmail.com`;
+});
+$('menu').addEventListener('click',()=>$('navlinks').classList.toggle('open'));
+document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>$('navlinks').classList.remove('open')));
+$('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
